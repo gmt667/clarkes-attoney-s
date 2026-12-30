@@ -13,7 +13,7 @@ type FormValues = {
   subject: string;
   legalService: string;
   message: string;
-  company: string;
+  hpExtra: string;
   startedAt: string;
 };
 
@@ -32,7 +32,7 @@ const INITIAL_VALUES: FormValues = {
   subject: "",
   legalService: "",
   message: "",
-  company: "",
+  hpExtra: "",
   startedAt: "",
 };
 
@@ -156,9 +156,9 @@ export function ContactForm() {
 
       <input
         className="hidden-field"
-        name="company"
+        name="hpExtra"
         type="text"
-        value={values.company}
+        value={values.hpExtra}
         onChange={handleChange}
         tabIndex={-1}
         autoComplete="off"

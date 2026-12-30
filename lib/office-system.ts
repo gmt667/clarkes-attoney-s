@@ -21,7 +21,7 @@ type Enquiry = {
   subject: string;
   legalService: string;
   message: string;
-  company: string; // hidden field that only spam robots fill in
+  hpExtra: string; // hidden field for spam robots. Named so that browsers do not fill it in for real people
 };
 
 type EnquiryResult =
@@ -49,7 +49,7 @@ export async function sendEnquiry(enquiry: Enquiry): Promise<EnquiryResult> {
       subject: enquiry.subject,
       area: areas[enquiry.legalService] ?? "other",
       message: enquiry.message,
-      website: enquiry.company,
+      website: enquiry.hpExtra,
     }),
     signal: AbortSignal.timeout(30000),
   });
