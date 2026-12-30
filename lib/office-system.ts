@@ -66,3 +66,32 @@ export async function sendEnquiry(enquiry: Enquiry): Promise<EnquiryResult> {
     errors,
   };
 }
+
+export type PostedPicture = {
+  id: number;
+  title: string;
+  category: string;
+  orientation: "portrait" | "landscape" | "square";
+  image: string;
+};
+
+let posted: Promise<PostedPicture[]> | null = null;
+
+/** Pictures reception and partners posted for the gallery, newest first. Empty if the system cannot be reached. */
+export function getPostedPictures(): Promise<PostedPicture[]> {
+  posted ??= fetch(`${officeSystemUrl}/api/public/gallery`, {
+    credentials: "omit",
+    signal: AbortSignal.timeout(15000),
+  })
+    .then(async (response) => {
+      if (!response.ok) throw new Error(`The office system answered ${response.status}.`);
+      const { pictures } = (await response.json()) as { pictures: PostedPicture[] };
+      return pictures.map((p) => ({ ...p, image: officeSystemUrl + p.image }));
+    })
+    .catch((error) => {
+      console.error("Posted pictures could not be loaded:", error);
+      posted = null;
+      return [];
+    });
+  return posted;
+}

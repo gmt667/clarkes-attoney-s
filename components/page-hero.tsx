@@ -12,7 +12,7 @@ type PageHeroProps = {
   primaryLabel?: string;
   secondaryHref?: string;
   secondaryLabel?: string;
-  stat?: string;
+  stat?: ReactNode;
   statLabel?: string;
   icon?: ReactNode;
 };

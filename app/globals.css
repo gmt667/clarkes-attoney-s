@@ -3347,6 +3347,10 @@ p {
   gap: clamp(22px, 4vw, 34px);
 }
 
+.gallery-posted {
+  margin-bottom: 28px;
+}
+
 .gallery-feature {
   display: grid;
   grid-template-columns: minmax(0, 0.78fr) minmax(300px, 1.22fr);

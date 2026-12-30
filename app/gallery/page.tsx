@@ -4,6 +4,7 @@ import { Camera, Images } from "lucide-react";
 import { FadeIn, FadeInStagger, FadeInStaggerItem } from "@/components/motion";
 import { PageHero } from "@/components/page-hero";
 import { PageShell } from "@/components/page-shell";
+import { GalleryCount, PostedPictures } from "@/components/posted-pictures";
 import { galleryImages } from "@/lib/site-content";
 
 export const metadata: Metadata = {
@@ -25,12 +26,14 @@ export default function GalleryPage() {
         primaryLabel="Contact the firm"
         secondaryHref="/experience"
         secondaryLabel="View experience"
-        stat={`${galleryImages.length}`}
+        stat={<GalleryCount builtIn={galleryImages.length} />}
         statLabel="Images currently in the gallery archive."
         icon={<Images />}
       />
 
       <section className="gallery-section" aria-label="Clarkes Attorneys gallery">
+        <PostedPictures />
+
         {featured ? (
           <FadeIn className="gallery-feature">
             <div className="gallery-feature-copy">

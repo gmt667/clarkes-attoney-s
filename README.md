@@ -23,6 +23,10 @@ This writes the whole site to `out/`. Upload the **contents** of `out/` to `publ
 
 These use the office system at `system.clarkesattorneys.mw` (the `clarkes-attorney-s-system` repository). The contact form sends each enquiry from the visitor's browser to the system's Appointments page. See `lib/office-system.ts`. The office system only accepts enquiries from the website's own address.
 
+## Gallery
+
+Reception and partners post pictures from the office system. They load at the top of the gallery each time someone opens it, with no new build. The other pictures are in `lib/site-content.ts`.
+
 ## Settings
 
 Everything in [.env.example](.env.example) is optional. With Sanity CMS configured, content is read from Sanity when the site is built; otherwise it comes from `lib/site-content.ts`.
