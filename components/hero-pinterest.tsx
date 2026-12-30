@@ -112,7 +112,7 @@ export function HeroPinterest() {
         <div className="tn-hero-visual-center">
           <div className="tn-statue-wrap">
             <Image
-              src="/images/lady-justice.png"
+              src="/images/lady-justice.webp"
               alt="Lady Justice statue holding the scales of justice"
               fill
               priority

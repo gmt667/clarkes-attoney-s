@@ -1305,7 +1305,7 @@ p {
   border-radius: 22px;
   background:
     linear-gradient(180deg, rgba(9, 26, 47, 0.08) 0%, rgba(9, 26, 47, 0.6) 100%),
-    url("/images/law-office-still-life.png") center / cover;
+    url("/images/law-office-still-life.webp") center / cover;
 }
 
 .intro-visual-inner {
@@ -3622,7 +3622,7 @@ p {
 [data-theme="dark"] .intro-visual {
   background:
     linear-gradient(180deg, rgba(7, 13, 24, 0.08) 0%, rgba(7, 13, 24, 0.65) 100%),
-    url("/images/law-office-still-life.png") center / cover;
+    url("/images/law-office-still-life.webp") center / cover;
 }
 
 [data-theme="dark"] .image-caption {
