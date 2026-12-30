@@ -21,6 +21,7 @@ import {
   YouTubeIcon,
 } from "@/components/social-icons";
 import {
+  bookingHref,
   contactEmail,
   facebookHref,
   whatsappHref,
@@ -31,6 +32,7 @@ import {
   youtubeHref,
   navLinks,
   primaryPhoneHref,
+  staffLoginHref,
 } from "@/lib/navigation";
 import { contactDetails, practiceAreas } from "@/lib/site-content";
 
@@ -154,7 +156,7 @@ export function SiteFooter() {
         </div>
 
         <div className="footer-scenic-banner-actions">
-          <Link href="/contact" className="footer-action-btn footer-btn-primary">
+          <Link href={bookingHref} className="footer-action-btn footer-btn-primary">
             <span>Schedule a Consultation</span>
             <ArrowUpRight size={16} />
           </Link>
@@ -327,6 +329,10 @@ export function SiteFooter() {
           <Link href="/gallery" className="footer-bottom-sublink">
             Archive
           </Link>
+          <span className="footer-bottom-dot">&bull;</span>
+          <a href={staffLoginHref} className="footer-bottom-sublink" rel="nofollow">
+            Staff Login
+          </a>
         </div>
       </div>
     </footer>

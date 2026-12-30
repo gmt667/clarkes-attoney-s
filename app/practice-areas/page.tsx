@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Scale } from "lucide-react";
 import { getCmsContent } from "@/lib/cms";
+import { bookingHref } from "@/lib/navigation";
 import { PageHero } from "@/components/page-hero";
 import { PageShell } from "@/components/page-shell";
 import { FadeIn, FadeInStagger, FadeInStaggerItem } from "@/components/motion";
@@ -21,7 +22,7 @@ export default async function PracticeAreasPage() {
         eyebrow="Practice Areas"
         title="Comprehensive legal support across core business and dispute needs."
         copy="The firm's practice structure is broad enough to support most commercial and individual client needs while keeping the advice practical and focused."
-        primaryHref="/contact"
+        primaryHref={bookingHref}
         primaryLabel="Request consultation"
         secondaryHref="/experience"
         secondaryLabel="View experience"

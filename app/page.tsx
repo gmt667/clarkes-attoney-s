@@ -28,7 +28,7 @@ import {
 } from "@/components/motion";
 import { RotatingTagline, FoundingYearStat, YearCountUp } from "@/components/hero-animations";
 import { HeroPinterest } from "@/components/hero-pinterest";
-import { contactEmail, primaryPhoneHref } from "@/lib/navigation";
+import { bookingHref, contactEmail, primaryPhoneHref } from "@/lib/navigation";
 
 const practiceHighlights = [
   {
@@ -321,7 +321,7 @@ export default function Home() {
             </p>
           </div>
           <div className="home-cta-actions">
-            <Link className="button button-solid button-animated" href="/contact">
+            <Link className="button button-solid button-animated" href={bookingHref}>
               <span>Schedule Chambers Appointment</span>
               <ArrowRight size={18} className="button-icon-arrow" />
             </Link>

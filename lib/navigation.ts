@@ -1,7 +1,12 @@
 import { contactDetails } from "./site-content";
+import { officeSystemUrl } from "./office-system";
 
 export const contactEmail = contactDetails.email;
 export const primaryPhoneHref = `tel:${contactDetails.phoneNumbers[0].replace(/\s+/g, "")}`;
+
+// Online booking and staff sign-in, on the office system
+export const bookingHref = `${officeSystemUrl}/book`;
+export const staffLoginHref = `${officeSystemUrl}/login`;
 
 // Social media links
 export const facebookHref = "https://web.facebook.com/clarkesattorneys";

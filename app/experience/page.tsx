@@ -10,6 +10,7 @@ import {
   FadeInStaggerItem,
 } from "@/components/motion";
 import { getCmsContent } from "@/lib/cms";
+import { bookingHref } from "@/lib/navigation";
 import { experienceHighlights } from "@/lib/site-content";
 
 export const metadata: Metadata = {
@@ -27,7 +28,7 @@ export default async function ExperiencePage() {
         eyebrow="Our Experience"
         title="Experience across public, corporate, and energy sectors."
         copy="Clarkes Attorneys delivers practical legal solutions to corporations, institutions, state bodies, civil society organizations, and individuals."
-        primaryHref="/contact"
+        primaryHref={bookingHref}
         primaryLabel="Schedule a consultation"
         secondaryHref="/our-team"
         secondaryLabel="Meet the team"

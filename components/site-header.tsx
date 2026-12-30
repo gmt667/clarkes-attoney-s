@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Mail, Menu, Moon, Phone, Sun, X } from "lucide-react";
-import { contactEmail, navLinks, primaryPhoneHref } from "@/lib/navigation";
+import { bookingHref, contactEmail, navLinks, primaryPhoneHref } from "@/lib/navigation";
 import { useTheme } from "@/components/theme-provider";
 
 // ─── Brand Logo ───────────────────────────────────────────────────────────────
@@ -214,7 +214,7 @@ export function SiteHeader() {
 
         {/* Right controls: consultation pill + theme toggle + mobile menu button */}
         <div className="topbar-controls">
-          <Link href="/contact" className="topbar-consult-btn">
+          <Link href={bookingHref} className="topbar-consult-btn">
             <span>Consultation</span>
           </Link>
 

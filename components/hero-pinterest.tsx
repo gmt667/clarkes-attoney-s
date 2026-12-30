@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, ChevronDown, Facebook, Mail, Phone, Scale } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronDown, Mail, Phone, Scale } from "lucide-react";
 import { FacebookIcon, WhatsAppIcon, InstagramIcon, TwitterXIcon, LinkedInIcon } from "@/components/social-icons";
 import { contactEmail, facebookHref, primaryPhoneHref, whatsappHref, instagramHref, twitterHref, linkedinHref } from "@/lib/navigation";
 import { motion } from "framer-motion";

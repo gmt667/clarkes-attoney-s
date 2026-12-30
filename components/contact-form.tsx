@@ -164,8 +164,8 @@ export function ContactForm({ source = "Website enquiry form" }: { source?: stri
     <form className="contact-form" onSubmit={handleSubmit} noValidate>
       <h3>Send an enquiry</h3>
       <p className="form-intro">
-        Complete the form below. Your enquiry will be sent to both Clarkes
-        Attorneys addresses for review.
+        Complete the form below. Your enquiry goes to the Clarkes
+        Attorneys office for review.
       </p>
 
       {state.status === "error" ? (

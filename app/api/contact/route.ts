@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { z } from "zod";
 import { getPrismaClient } from "@/lib/prisma";
+import { sendToOfficeSystem } from "@/lib/office-system";
 
 const enquiryRecipients = [
   "info@clarkesattorneys.mw",
@@ -118,17 +119,6 @@ export async function POST(request: Request) {
     );
   }
 
-  if (!process.env.RESEND_API_KEY) {
-    return NextResponse.json(
-      {
-        ok: false,
-        error:
-          "Email delivery is not configured yet. Please add RESEND_API_KEY on the server.",
-      },
-      { status: 503 }
-    );
-  }
-
   let savedToDb = false;
   const prisma = getPrismaClient();
 
@@ -151,7 +141,15 @@ export async function POST(request: Request) {
     }
   }
 
+  // The enquiry goes to the office system and by email. One of them is enough for the visitor.
+  const officeSystem = sendToOfficeSystem(submission);
+  let emailed = false;
+
   try {
+    if (!process.env.RESEND_API_KEY) {
+      throw new Error("RESEND_API_KEY is not set.");
+    }
+
     const resend = new Resend(process.env.RESEND_API_KEY);
     const result = await resend.emails.send({
       from: verifiedSender,
@@ -178,14 +176,14 @@ export async function POST(request: Request) {
       throw result.error;
     }
 
-    return NextResponse.json({
-      ok: true,
-      savedToDb,
-      recipients: enquiryRecipients,
-      message: "Your enquiry has been accepted for delivery.",
-    });
+    emailed = true;
   } catch (error) {
     console.error("Failed to send enquiry email via Resend:", error);
+  }
+
+  const inOfficeSystem = await officeSystem;
+
+  if (!emailed && !inOfficeSystem) {
     return NextResponse.json(
       {
         ok: false,
@@ -196,4 +194,10 @@ export async function POST(request: Request) {
       { status: 502 }
     );
   }
+
+  return NextResponse.json({
+    ok: true,
+    savedToDb,
+    message: "Your enquiry has been received. The office will contact you.",
+  });
 }
