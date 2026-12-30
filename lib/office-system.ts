@@ -21,38 +21,48 @@ type Enquiry = {
   subject: string;
   legalService: string;
   message: string;
+  company: string; // hidden field that only spam robots fill in
 };
 
+type EnquiryResult =
+  | { ok: true }
+  | { ok: false; message: string; errors: Partial<Record<keyof Enquiry, string>> };
+
 /**
- * Adds an enquiry to the office system's Appointments page, for staff to answer.
- * Returns false when it could not; the enquiry email is then the only copy.
+ * Sends an enquiry from the visitor's browser to the office system, where staff
+ * see it on the Appointments page. Throws when the system cannot be reached.
  */
-export async function sendToOfficeSystem(enquiry: Enquiry): Promise<boolean> {
+export async function sendEnquiry(enquiry: Enquiry): Promise<EnquiryResult> {
   // Test enquiries from a developer's computer must not reach the real office.
-  if (process.env.NODE_ENV !== "production" && !configuredUrl) return false;
-
-  try {
-    const response = await fetch(`${officeSystemUrl}/api/public/book`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "X-Office": "1" },
-      body: JSON.stringify({
-        name: enquiry.name,
-        phone: enquiry.phone,
-        email: enquiry.email,
-        area: areas[enquiry.legalService] ?? "other",
-        message: `Subject: ${enquiry.subject}\n\n${enquiry.message}`,
-      }),
-      redirect: "error",
-      signal: AbortSignal.timeout(8000),
-    });
-
-    if (response.status !== 201) {
-      throw new Error(`The office system answered ${response.status}.`);
-    }
-
-    return true;
-  } catch (error) {
-    console.error("Failed to add enquiry to the office system:", error);
-    return false;
+  if (process.env.NODE_ENV !== "production" && !configuredUrl) {
+    throw new Error("Set NEXT_PUBLIC_OFFICE_SYSTEM_URL to try the contact form.");
   }
+
+  const response = await fetch(`${officeSystemUrl}/api/public/enquiry`, {
+    method: "POST",
+    credentials: "omit",
+    headers: { "Content-Type": "application/json", "X-Office": "1" },
+    body: JSON.stringify({
+      name: enquiry.name,
+      phone: enquiry.phone,
+      email: enquiry.email,
+      subject: enquiry.subject,
+      area: areas[enquiry.legalService] ?? "other",
+      message: enquiry.message,
+      website: enquiry.company,
+    }),
+    signal: AbortSignal.timeout(30000),
+  });
+
+  if (response.status === 201) return { ok: true };
+  if (response.status !== 400) {
+    throw new Error(`The office system answered ${response.status}.`);
+  }
+
+  const { errors = {} } = await response.json();
+  return {
+    ok: false,
+    message: errors._ ?? "Please correct the highlighted fields before submitting.",
+    errors,
+  };
 }

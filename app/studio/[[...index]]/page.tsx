@@ -1,4 +1,6 @@
-export const dynamic = "force-dynamic";
+export function generateStaticParams() {
+  return [{ index: [] }];
+}
 
 import StudioClient from "@/components/studio-client";
 

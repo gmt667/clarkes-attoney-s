@@ -2,6 +2,9 @@
 
 import { useState } from "react";
 import { ArrowRight, CheckCircle, Loader2, XCircle } from "lucide-react";
+import { contactEmail } from "@/lib/navigation";
+import { sendEnquiry } from "@/lib/office-system";
+import { contactDetails } from "@/lib/site-content";
 
 type FormValues = {
   name: string;
@@ -61,7 +64,7 @@ function validate(values: FormValues) {
   return errors;
 }
 
-export function ContactForm({ source = "Website enquiry form" }: { source?: string }) {
+export function ContactForm() {
   const [values, setValues] = useState({
     ...INITIAL_VALUES,
     startedAt: Date.now().toString(),
@@ -94,41 +97,17 @@ export function ContactForm({ source = "Website enquiry form" }: { source?: stri
     setState({ status: "submitting" });
 
     try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...values, source }),
-      });
+      const result = await sendEnquiry(values);
 
-      const data = (await response.json()) as {
-        ok: boolean;
-        message?: string;
-        error?: string;
-        details?: Partial<Record<keyof FormValues, string[]>>;
-      };
-
-      if (!response.ok || !data.ok) {
-        const serverErrors = Object.fromEntries(
-          Object.entries(data.details ?? {}).map(([field, messages]) => [
-            field,
-            messages?.[0],
-          ])
-        ) as FormErrors;
-        setErrors(serverErrors);
-        setState({
-          status: "error",
-          message:
-            data.error ??
-            "Your enquiry could not be sent. Please check the form and try again.",
-        });
+      if (!result.ok) {
+        setErrors(result.errors);
+        setState({ status: "error", message: result.message });
         return;
       }
 
       setState({
         status: "success",
-        message:
-          data.message ??
-          "Your enquiry has been accepted for delivery to Clarkes Attorneys.",
+        message: "Your enquiry has been received. The office will contact you.",
       });
       setValues({ ...INITIAL_VALUES, startedAt: Date.now().toString() });
       setErrors({});
@@ -136,7 +115,7 @@ export function ContactForm({ source = "Website enquiry form" }: { source?: stri
       setState({
         status: "error",
         message:
-          "Could not connect to the enquiry service. Please try again shortly.",
+          `Your enquiry was not sent. Please try again, call ${contactDetails.phoneNumbers[0]} or email ${contactEmail}.`,
       });
     }
   }
@@ -147,7 +126,7 @@ export function ContactForm({ source = "Website enquiry form" }: { source?: stri
     return (
       <div className="contact-form contact-form-feedback contact-form-success" role="status">
         <CheckCircle className="feedback-icon" />
-        <h3>Enquiry accepted</h3>
+        <h3>Enquiry received</h3>
         <p>{state.message}</p>
         <button
           type="button"

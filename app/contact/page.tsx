@@ -98,7 +98,7 @@ export default function ContactPage() {
         </FadeIn>
 
         <FadeIn direction="left" duration={0.45} id="enquiry-form" className="contact-form-wrap">
-          <ContactForm source="Contact page enquiry form" />
+          <ContactForm />
         </FadeIn>
       </section>
     </PageShell>
