@@ -11,6 +11,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { BrandLogo } from "@/components/site-header";
+import { FooterYear } from "@/components/footer-year";
 import {
   FacebookIcon,
   WhatsAppIcon,
@@ -75,8 +76,6 @@ const socialLinks = [
 ];
 
 export function SiteFooter() {
-  const year = new Date().getFullYear();
-
   return (
     <footer className="footer-scenic" aria-label="Clarkes Attorneys Footer">
       {/* ── Top Atmospheric Silhouette Scenic Header (Pinterest Inspired) ── */}
@@ -306,7 +305,7 @@ export function SiteFooter() {
       {/* ── Sub-Footer Bottom Bar ── */}
       <div className="footer-scenic-bottom">
         <div className="footer-bottom-left">
-          <span>&copy; {year} Clarkes Attorneys. All rights reserved.</span>
+          <span>&copy; <FooterYear /> Clarkes Attorneys. All rights reserved.</span>
           <span className="footer-bottom-pipe">|</span>
           <span>Malawi Law Society Member</span>
         </div>

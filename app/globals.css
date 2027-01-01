@@ -5055,3 +5055,11 @@ html, body {
     gap: 8px;
   }
 }
+
+/* Just above the phone menu, tighten the top bar so "Consultation" does not cover "Contact" */
+@media (min-width: 993px) and (max-width: 1180px) {
+  .nav-desktop { gap: 0; }
+  .nav-link { padding: 0 7px; font-size: 0.82rem; }
+  .brand-logo-full { width: 130px; }
+  .topbar-consult-btn { padding: 0 12px; }
+}
