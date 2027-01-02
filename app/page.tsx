@@ -28,6 +28,7 @@ import {
 } from "@/components/motion";
 import { RotatingTagline, FoundingYearStat, YearCountUp } from "@/components/hero-animations";
 import { HeroPinterest } from "@/components/hero-pinterest";
+import { HomeCommemorations } from "@/components/posted-pictures";
 import { bookingHref, contactEmail, primaryPhoneHref } from "@/lib/navigation";
 
 const practiceHighlights = [
@@ -236,31 +237,7 @@ export default function Home() {
             </Link>
           </div>
 
-          <div className="home-commemoration-grid">
-            {featuredCommemorations.map((item, idx) => (
-              <article key={item.title} className={`commemoration-card commemoration-card-${item.aspect}`}>
-                <div className="commemoration-image-wrap">
-                  <Image
-                    src={item.image}
-                    alt={item.title}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                    className="commemoration-img"
-                  />
-                  <div className="commemoration-overlay" />
-                  <span className="commemoration-tag">{item.tag}</span>
-                </div>
-                <div className="commemoration-details">
-                  <h3>{item.title}</h3>
-                  <p>{item.subtitle}</p>
-                  <Link href="/gallery" className="commemoration-view-link">
-                    <span>View in archive</span>
-                    <ArrowRight size={13} />
-                  </Link>
-                </div>
-              </article>
-            ))}
-          </div>
+          <HomeCommemorations builtIn={featuredCommemorations} />
         </section>
       </FadeIn>
 

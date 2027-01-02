@@ -70,6 +70,7 @@ export async function sendEnquiry(enquiry: Enquiry): Promise<EnquiryResult> {
 export type PostedPicture = {
   id: number;
   title: string;
+  description?: string;
   category: string;
   orientation: "portrait" | "landscape" | "square";
   image: string;

@@ -3457,6 +3457,13 @@ p {
   text-transform: uppercase;
 }
 
+.gallery-card-caption p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
 .gallery-card-caption h3 {
   margin-bottom: 0;
   font-size: 1.14rem;
